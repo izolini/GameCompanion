@@ -1,6 +1,6 @@
 # GAME COMPANION MANUAL (EN)
 
-**V 3.0.0.0- Nov/2026**
+**V 3.0.0.0- Dec/2026**
 
 The Game Companion application works as a personalized gaming environment manager (game launcher) that allows you to manage game libraries and automate the pre- and post-game environment. It was tested on Windows 10 and Windows 11.
 
@@ -102,6 +102,10 @@ Games can be assigned to one or more categories. Categories are defined in the g
 
 ### System Automation
 Use these to change audio output device and Windows power scheme before running the game. After game ends, the original state is restored.
+
+### Required Peripherals (v3 only)
+In v3, you can choose what peripherals must be connected prior to game start. If at first your peripheral isn't shown in the list, click on Show all HID.
+<img width="799" height="484" src="https://github.com/user-attachments/assets/74fc5dff-7d0c-443d-bace-f4111676687f" />
 
 ### Environment Preset
 Use this to load a pre-saved utility sequence, or to save one after adjusting the sequence in the lists below.
