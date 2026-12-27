@@ -108,6 +108,10 @@ Os jogos podem ser atribuídos a uma ou mais categorias. As categorias são defi
 ### System Automation
 Use para alterar o dispositivo de saída de áudio e/ou o esquema de energia do Windows. Ambos serão retornados à situação anterior ao final do jogo.
 
+### Periféricos requeridos (apenas v3)
+Na versão 3, você pode escolher quais periféricos precisam estar conectados antes de iniciar o jogo. Se você não enxergar os eu periférico nesta lista ao cadastrar o jogo, clique em "Show all HID".
+<img width="799" height="484" src="https://github.com/user-attachments/assets/74fc5dff-7d0c-443d-bace-f4111676687f" />
+
 ### Environment Preset
 Use essa lista para atribuir uma sequência pré-salva de utilitários, ou salve uma a partir da lista que você configurar abaixo.
 
