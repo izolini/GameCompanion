@@ -62,6 +62,18 @@ Se ele falhar mais do que três vezes, o GameCompanion não irá tentar iniciar 
 
 <img width="422" height="93" alt="image" src="https://github.com/user-attachments/assets/b8635485-690e-479b-9602-04e5a259e9c4" />
 
+A verificação é feita por um novo utilitário devcheck.exe integrado ao Game Companion, com suporte a XInput, DirectInput e HID (incluindo detecção de múltiplos dispositivos idênticos; Go puro, sem CGo, abrindo handles HID com acesso 0 para não travar dispositivos nem interferir em anti-cheats / engines).
+Você também pode usá-lo em arquivos .bat (batch files), com os seguintes comandos e retornos:
+
+devcheck.exe list [--all-hid] [--json]: enumera os controles conectados via XInput (xinput1_4.dll com fallback para 1_3/9_1_0), DirectInput (dinput8.dll) e HID (SetupAPI + hid.dll, deduplicando coleções do mesmo dispositivo físico por ContainerId/dispositivo pai).
+
+devcheck.exe check <game_id> [--config <path>] [--json]: lê os required_devices do jogo no config.json e retorna:
+  0 — todos os dispositivos obrigatórios conectados (ou nenhum configurado);
+  1 — um ou mais dispositivos ausentes ou abaixo da quantidade exigida;
+  2 — erro de execução, leitura ou argumentos.
+
+Também suporta check --devices <json_array> [--json] para testes diretos pela linha de comando.
+
 ## Aba Environment Presets:
 <p align="center">
   <img src="https://github.com/user-attachments/assets/fb8b0ecf-3482-41db-a703-38e39c1b60d2" width="600">
