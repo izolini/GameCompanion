@@ -107,6 +107,18 @@ Use these to change audio output device and Windows power scheme before running 
 In v3, you can choose what peripherals must be connected prior to game start. If at first your peripheral isn't shown in the list, click on Show all HID.
 <img width="799" height="484" src="https://github.com/user-attachments/assets/74fc5dff-7d0c-443d-bace-f4111676687f" />
 
+The check is done by a new devcheck.exe utility integrated into Game Companion, supporting XInput, DirectInput, and HID (including detection of multiple identical devices, pure Go, no CGo, opening HID handles with 0 access so it neither locks devices nor interferes with anti-cheats / engines).
+You can use it in batch files as well, with the following commands/responses:
+
+devcheck.exe list [--all-hid] [--json]: enumerates connected controllers via XInput (xinput1_4.dll with fallback to 1_3/9_1_0), DirectInput (dinput8.dll), and HID (SetupAPI + hid.dll, deduplicating collections from the same physical device by ContainerId/parent device).
+
+devcheck.exe check <game_id> [--config <path>] [--json]: reads the game's required_devices from config.json and returns:
+  0 — all required devices connected (or none configured);
+  1 — one or more devices missing or below the required count;
+  2 — runtime/read/argument error.
+
+Also supports check --devices <json_array> [--json] for direct command-line testing.
+
 ### Environment Preset
 Use this to load a pre-saved utility sequence, or to save one after adjusting the sequence in the lists below.
 
